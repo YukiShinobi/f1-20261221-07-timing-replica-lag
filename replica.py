@@ -107,10 +107,16 @@ def inspect(circuit, factory, at, limit, offset=0):
     return dict(at_ms=at, limit_ms=limit, factory_offset_ms=offset, sessions=sessions)
 
 
-def snapshot(path):
+def snapshot(path, *, strict=False):
     # Copies can assign different row IDs even when the stored timings agree.
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        if strict and db.execute("""
+            SELECT 1 FROM lap_sources AS s LEFT JOIN laps AS l ON l.id = s.lap_id
+            WHERE l.id IS NULL OR s.source IS NULL LIMIT 1
+        """).fetchone():
+            raise ValueError("orphaned or null source tag")
         rows = db.execute("""
             SELECT l.session_id, l.lap_number, l.lap_time_ms, s.source
             FROM laps AS l LEFT JOIN lap_sources AS s ON s.lap_id = l.id
