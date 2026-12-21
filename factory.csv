@@ -1,0 +1,8 @@
+session,event_id,time_ms,payload_id
+P1,101,32,A
+P1,101,45,A
+P1,104,150,wrong
+P1,111,210,D
+P1,105,300,C
+P1,104,350,B
+P1,115,760,E

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="224" viewBox="0 0 850 224" role="img" aria-label="Overdue intervals in milliseconds">
+ <rect width="850" height="224" rx="12" fill="#120d11"/>
+ <g font-family="sans-serif" fill="#fff5eb" font-size="16">
+  <text x="24" y="34" letter-spacing="2">P1   /   OVERDUE EVENTS</text>
+  <text x="24" y="77">104</text><text x="24" y="117">105</text><text x="24" y="157">115</text>
+  <path d="M120 72h650 M120 112h650 M120 152h650" stroke="#661530" stroke-width="14"/>
+  <path d="M320 72h150 M380 112h40 M720 152h50" stroke="#ff507d" stroke-width="14"/>
+  <path d="M120 50v126 M320 50v126 M470 50v126 M720 50v126 M770 50v126" stroke="#fff5eb" opacity=".65" stroke-dasharray="3 4"/>
+  <g text-anchor="middle"><text x="120" y="200">0</text><text x="320" y="200">200</text><text x="470" y="200">350</text><text x="720" y="200">600</text><text x="784" y="200">650 ms</text></g>
+ </g>
+</svg>
