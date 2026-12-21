@@ -1,0 +1,30 @@
+name: Timing recovery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/-Motorsport-telemetry-dashboard
+          ref: fe692a34318ed6bf0866573d3bcd5ba930439a91
+          path: local-data/dashboard
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/Race-data-API-and-database
+          ref: 18effef8b83f8d371ed20459c09678fde40ef129
+          path: local-data/api
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build local-data/api -c Release
+      - run: python3 check_pipeline.py local-data/dashboard local-data/api
