@@ -6,7 +6,7 @@ import json
 CSS = """
 *{box-sizing:border-box}
 body{background:#100c0f;color:#fff6ea;font:16px/1.55 system-ui,sans-serif;margin:0}
-main{width:min(1100px,92%);margin:5vh auto}
+main{overflow-wrap:anywhere;width:min(1100px,92%);margin:5vh auto}
 header,footer,.switch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 header,footer{border-block:1px solid #58303c;padding:14px 0}
 header,small,.badge,.num{font:600 13px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}

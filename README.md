@@ -92,4 +92,6 @@ python check_pipeline.py ../-Motorsport-telemetry-dashboard ../Race-data-API-and
 
 The test passes invented OpenF1-shaped records through the converter, checks source hashes and millisecond values, starts the API on loopback with temporary databases and interrupts recovery after one request. It expects a duplicate to return 409, a successful second batch, and B to be 97 ms slower on each of laps 1–9 after restart. B12 must remain absent.
 
+The optional browser regression check needs Python Playwright and a local Chromium executable. Run `python check_review.py /path/to/chromium` to check both views, expanded request bodies, an empty window and maximum-length session IDs at 360 and 1100 pixels. No network requests are expected.
+
 This is an AI-assisted student project. All fixtures are synthetic, including records passed through the historical converter. No race feed, team infrastructure or external deployment is involved.
